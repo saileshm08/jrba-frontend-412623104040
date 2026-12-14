@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thendral Organics – Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#products">Skip to products</a>
+
+  <header class="site-header">
+    <p class="brand">Thendral Organics</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#footer">About</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="cart-pill">Cart: <span id="cart-count">0</span> items | <span id="cart-total">₹0.00</span></p>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Millets and oils, the way they used to be.</h1>
+      <div class="hero-side">
+        <p>Fresh millets and cold-pressed oils from local farms</p>
+        <a class="shop-now" href="#products">Shop now</a>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <h2 class="visually-hidden">Products</h2>
+      <div class="toolbar">
+        <div id="filter-buttons" class="tabs">
+          <button type="button" data-category="All" aria-pressed="true">All</button>
+          <button type="button" data-category="Millets" aria-pressed="false">Millets</button>
+          <button type="button" data-category="Oils" aria-pressed="false">Oils</button>
+          <button type="button" data-category="Spices" aria-pressed="false">Spices</button>
+          <button type="button" data-category="Snacks" aria-pressed="false">Snacks</button>
+        </div>
+        <div class="search">
+          <label for="search-input">Search products</label>
+          <input type="search" id="search-input" autocomplete="off">
+        </div>
+      </div>
+
+      <p id="status" role="status"></p>
+      <p id="result-count" aria-live="polite"></p>
+      <div id="product-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <address>12, Gandhipuram, Coimbatore – 641012 · WhatsApp 98765 43210</address>
+    <p>© 2026 Thendral Organics</p>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
