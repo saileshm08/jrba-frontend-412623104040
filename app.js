@@ -14,7 +14,7 @@ const filterBox = document.getElementById("filter-buttons");
 async function loadProducts() {
   statusEl.textContent = "Loading products…";
   try {
-    const response = await fetch("data/products.json");
+    const response = await fetch("products.json");
     if (!response.ok) throw new Error("HTTP " + response.status);
     products = await response.json();
     statusEl.textContent = "";
@@ -40,15 +40,18 @@ function getVisibleProducts() {
 }
 
 function createCard(product) {
-  const card = document.createElement("article");
-  card.className = "card";
-
   const img = document.createElement("img");
-  img.src = "https://placehold.co/300x200?text=" + product.id;
+  img.src = "images/" + product.id + ".jpg";
   img.alt = product.name;
   img.width = 300;
   img.height = 200;
+// if the photo is missing, fall back to the required placeholder
+  img.onerror = () => {
+  img.onerror = null; // stops an endless loop if the placeholder also fails
+  img.src = "https://placehold.co/300x200?text=" + product.id;
+  };
   img.loading = "lazy";
+  
 
   const cat = document.createElement("p");
   cat.className = "cat";
